@@ -1,0 +1,27 @@
+# Build artifacts
+build/
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/*.log
+
+# Node.js
+web/node_modules/
+web/package-lock.json
+
+# PDFs (except for examples/docs if you add them later)
+*.pdf

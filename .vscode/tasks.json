@@ -1,0 +1,52 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build Menu (Select Version or Clean)",
+      "type": "shell",
+      "command": "powershell",
+      "args": ["-NoProfile", "-File", ".\\scripts\\menu.ps1"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build: SWE Resume",
+      "type": "shell",
+      "command": ".\\scripts\\compile.ps1",
+      "args": ["versions/swe-resume.tex"],
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Build: Embedded Resume",
+      "type": "shell",
+      "command": ".\\scripts\\compile.ps1",
+      "args": ["versions/embedded-resume.tex"],
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Build: General Resume",
+      "type": "shell",
+      "command": ".\\scripts\\compile.ps1",
+      "args": ["versions/general-resume.tex"],
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Clean: Remove build artifacts",
+      "type": "shell",
+      "command": "Remove-Item",
+      "args": ["-Path", "build\\*", "-Force"],
+      "problemMatcher": []
+    }
+  ]
+}

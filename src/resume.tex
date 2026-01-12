@@ -1,0 +1,65 @@
+%----------------------------------------------------------------------------------------
+%  Main resume document (moved to src/)
+%----------------------------------------------------------------------------------------
+
+\documentclass{../style/resume} % Use the custom resume.cls style in ../style/
+
+% Document margins
+\usepackage[left=0.75in,top=0.25in,right=0.75in,bottom=0.25in]{geometry}
+
+% Color and hyperlink packages
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+% Footnote and margin adjustment packages
+\usepackage{footnote}
+\usepackage{changepage}
+
+% Fontawesome package for icons
+\usepackage{fontawesome}
+
+% Tabularx package for custom tables
+\usepackage{tabularx}
+
+% Define navyblue color (kept for compatibility)
+\definecolor{navyblue}{RGB}{0,54,123}
+
+%----------------------------------------------------------------------------------------
+%   Custom inline commands used by sections
+%----------------------------------------------------------------------------------------
+
+\newcommand{\italicitem}[1]{\item{\textit{#1}}}
+\newcommand{\bolditem}[1]{\item{\textbf{#1}}}
+\newcommand{\plainitem}[1]{\item{#1}}
+\newcommand{\link}[2]{{\href{#1}{#2}}}
+\newcommand{\entry}[2]{#1 & #2 \tabularnewline}
+
+\newcommand{\tableEnv}[2]{%
+  \begin{rSection}{#1} % Begin rSection with the given name
+    \begin{adjustwidth}{0.0in}{0.1in} % Set the left and right margins
+      \begin{tabularx}{\linewidth}{@{} >{\bfseries}l @{\hspace{6ex}} X @{} }
+        #2 % Print the content inside the tabularx environment
+      \end{tabularx}
+    \end{adjustwidth}
+  \end{rSection}
+}
+
+%----------------------------------------------------------------------------------------
+%   Begin document
+%----------------------------------------------------------------------------------------
+
+\name{\color{navyblue} Henry Lay}
+
+\begin{document}
+
+\input{sections/personal-info}
+
+\input{sections/skills}
+
+\input{sections/experience}
+
+\input{sections/projects}
+
+\input{sections/education}
+
+\end{document}

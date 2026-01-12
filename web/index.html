@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 8px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox-item:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .checkbox-item input[type="checkbox"],
+        .checkbox-item input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            cursor: pointer;
+        }
+
+        .checkbox-item label {
+            cursor: pointer;
+            flex: 1;
+            font-size: 1.05em;
+        }
+
+        .item-desc {
+            color: #888;
+            font-size: 0.9em;
+            margin-left: 32px;
+        }
+
+        .download-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-top: 20px;
+        }
+
+        .download-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .download-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .status {
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+            display: none;
+        }
+
+        .status.loading {
+            display: block;
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status.error {
+            display: block;
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status.success {
+            display: block;
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .toggle-section {
+            margin-top: 20px;
+            padding: 12px;
+            background: #f8f9ff;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            font-weight: 600;
+            color: #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-section:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .advanced-section {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .advanced-section.active {
+            display: block;
+        }
+
+        .mode-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .mode-btn {
+            flex: 1;
+            padding: 12px;
+            background: #f0f0f0;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .mode-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Resume Builder</h1>
+        <p class="subtitle">Select a preset or customize your resume</p>
+
+        <!-- Mode Selector -->
+        <div class="mode-selector">
+            <button class="mode-btn active" id="presetMode">Presets</button>
+            <button class="mode-btn" id="customMode">Advanced Customization</button>
+        </div>
+
+        <!-- Presets Section -->
+        <div id="presetsSection">
+            <div class="section">
+                <h2>Choose a Preset</h2>
+                <div class="checkbox-group" id="presets-group">
+                    <!-- Dynamically loaded -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Advanced Customization Section -->
+        <div id="customSection" class="advanced-section">
+            <!-- Technical Skills -->
+            <div class="section">
+                <h2>Technical Skills</h2>
+                <div class="checkbox-group" id="skills-group">
+                    <!-- Dynamically loaded -->
+                </div>
+            </div>
+
+            <!-- Projects -->
+            <div class="section">
+                <h2>Projects</h2>
+                <div class="checkbox-group" id="projects-group">
+                    <!-- Dynamically loaded -->
+                </div>
+            </div>
+
+            <!-- Experience -->
+            <div class="section">
+                <h2>Experience</h2>
+                <div class="checkbox-group" id="experiences-group">
+                    <!-- Dynamically loaded -->
+                </div>
+            </div>
+
+            <!-- Education -->
+            <div class="section">
+                <h2>Education</h2>
+                <div class="checkbox-group" id="education-group">
+                    <!-- Dynamically loaded -->
+                </div>
+            </div>
+        </div>
+
+        <button class="download-btn" id="downloadBtn">Generate & Download Resume</button>
+        
+        <div class="status" id="status"></div>
+    </div>
+
+    <script>
+        const downloadBtn = document.getElementById('downloadBtn');
+        const status = document.getElementById('status');
+        const presetModeBtn = document.getElementById('presetMode');
+        const customModeBtn = document.getElementById('customMode');
+        const presetsSection = document.getElementById('presetsSection');
+        const customSection = document.getElementById('customSection');
+
+        let currentMode = 'preset';
+
+        // Mode switching
+        presetModeBtn.addEventListener('click', () => {
+            currentMode = 'preset';
+            presetModeBtn.classList.add('active');
+            customModeBtn.classList.remove('active');
+            presetsSection.style.display = 'block';
+            customSection.classList.remove('active');
+        });
+
+        customModeBtn.addEventListener('click', () => {
+            currentMode = 'custom';
+            customModeBtn.classList.add('active');
+            presetModeBtn.classList.remove('active');
+            presetsSection.style.display = 'none';
+            customSection.classList.add('active');
+        });
+
+        // Load presets
+        async function loadPresets() {
+            try {
+                const response = await fetch('http://localhost:3000/api/presets');
+                const presets = await response.json();
+                
+                const presetsGroup = document.getElementById('presets-group');
+                presets.forEach((preset, index) => {
+                    const div = document.createElement('div');
+                    div.className = 'checkbox-item';
+                    div.innerHTML = `
+                        <input type="radio" id="preset-${preset.id}" name="preset" value="${preset.id}" ${index === 0 ? 'checked' : ''}>
+                        <label for="preset-${preset.id}">
+                            ${preset.label}
+                            ${preset.description ? `<div class="item-desc">${preset.description}</div>` : ''}
+                        </label>
+                    `;
+                    presetsGroup.appendChild(div);
+                    
+                    // Add change listener to update advanced selections
+                    const radio = div.querySelector('input');
+                    radio.addEventListener('change', () => updateAdvancedFromPreset(preset.id));
+                });
+                
+                // Load the first preset's configuration
+                if (presets.length > 0) {
+                    await updateAdvancedFromPreset(presets[0].id);
+                }
+            } catch (error) {
+                console.error('Failed to load presets:', error);
+            }
+        }
+
+        // Update advanced customization selections based on preset
+        async function updateAdvancedFromPreset(presetId) {
+            try {
+                const response = await fetch(`http://localhost:3000/api/preset/${presetId}`);
+                const config = await response.json();
+                
+                // Update skills radio
+                if (config.skills) {
+                    const skillRadio = document.querySelector(`input[name="skills"][value="${config.skills}"]`);
+                    if (skillRadio) skillRadio.checked = true;
+                }
+                
+                // Update project checkboxes
+                document.querySelectorAll('#projects-group input[type="checkbox"]').forEach(checkbox => {
+                    checkbox.checked = config.projects.includes(checkbox.value);
+                });
+                
+                // Update experience checkboxes
+                document.querySelectorAll('#experiences-group input[type="checkbox"]').forEach(checkbox => {
+                    checkbox.checked = config.experiences.includes(checkbox.value);
+                });
+                
+                // Update education checkboxes
+                document.querySelectorAll('#education-group input[type="checkbox"]').forEach(checkbox => {
+                    checkbox.checked = config.education.includes(checkbox.value);
+                });
+            } catch (error) {
+                console.error('Failed to update advanced from preset:', error);
+            }
+        }
+
+        // Load available items on page load
+        async function loadItems() {
+            try {
+                const response = await fetch('http://localhost:3000/api/items');
+                const items = await response.json();
+                
+                // Render skills (radio buttons)
+                const skillsGroup = document.getElementById('skills-group');
+                items.skills.forEach((skill, index) => {
+                    const div = document.createElement('div');
+                    div.className = 'checkbox-item';
+                    div.innerHTML = `
+                        <input type="radio" id="skills-${skill.id}" name="skills" value="${skill.id}" ${index === 0 ? 'checked' : ''}>
+                        <label for="skills-${skill.id}">
+                            ${skill.label}
+                            ${skill.description ? `<div class="item-desc">${skill.description}</div>` : ''}
+                        </label>
+                    `;
+                    skillsGroup.appendChild(div);
+                });
+                
+                // Render projects (checkboxes)
+                const projectsGroup = document.getElementById('projects-group');
+                items.projects.forEach(project => {
+                    const div = document.createElement('div');
+                    div.className = 'checkbox-item';
+                    div.innerHTML = `
+                        <input type="checkbox" id="project-${project.id}" value="${project.id}" checked>
+                        <label for="project-${project.id}">
+                            ${project.label}
+                            ${project.description ? `<div class="item-desc">${project.description}</div>` : ''}
+                        </label>
+                    `;
+                    projectsGroup.appendChild(div);
+                });
+                
+                // Render experiences (checkboxes)
+                const experiencesGroup = document.getElementById('experiences-group');
+                items.experiences.forEach(exp => {
+                    const div = document.createElement('div');
+                    div.className = 'checkbox-item';
+                    div.innerHTML = `
+                        <input type="checkbox" id="exp-${exp.id}" value="${exp.id}" checked>
+                        <label for="exp-${exp.id}">
+                            ${exp.label}
+                            ${exp.description ? `<div class="item-desc">${exp.description}</div>` : ''}
+                        </label>
+                    `;
+                    experiencesGroup.appendChild(div);
+                });
+                
+                // Render education (checkboxes)
+                const educationGroup = document.getElementById('education-group');
+                items.education.forEach(edu => {
+                    const div = document.createElement('div');
+                    div.className = 'checkbox-item';
+                    div.innerHTML = `
+                        <input type="checkbox" id="edu-${edu.id}" value="${edu.id}" checked>
+                        <label for="edu-${edu.id}">
+                            ${edu.label}
+                            ${edu.description ? `<div class="item-desc">${edu.description}</div>` : ''}
+                        </label>
+                    `;
+                    educationGroup.appendChild(div);
+                });
+            } catch (error) {
+                console.error('Failed to load items:', error);
+                status.className = 'status error';
+                status.textContent = 'Failed to load resume items. Please refresh the page.';
+            }
+        }
+
+        // Load items when page loads
+        async function init() {
+            await loadItems();
+            await loadPresets();
+        }
+        
+        init();
+
+        downloadBtn.addEventListener('click', async () => {
+            // Show loading
+            status.className = 'status loading';
+            status.textContent = 'Generating resume...';
+            downloadBtn.disabled = true;
+
+            try {
+                let response;
+                
+                if (currentMode === 'preset') {
+                    // Generate from preset
+                    const presetId = document.querySelector('input[name="preset"]:checked')?.value;
+                    
+                    if (!presetId) {
+                        throw new Error('Please select a preset');
+                    }
+                    
+                    response = await fetch('http://localhost:3000/api/generate-preset', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ presetId })
+                    });
+                } else {
+                    // Generate from custom selections
+                    const skills = document.querySelector('input[name="skills"]:checked')?.value;
+                    const projects = Array.from(document.querySelectorAll('#projects-group input[type="checkbox"]:checked')).map(el => el.value);
+                    const experiences = Array.from(document.querySelectorAll('#experiences-group input[type="checkbox"]:checked')).map(el => el.value);
+                    const education = Array.from(document.querySelectorAll('#education-group input[type="checkbox"]:checked')).map(el => el.value);
+                    
+                    response = await fetch('http://localhost:3000/api/generate', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            skills: skills ? [skills] : [],
+                            projects,
+                            experiences,
+                            education
+                        })
+                    });
+                }
+
+                if (!response.ok) {
+                    throw new Error('Failed to generate resume');
+                }
+
+                // Download the PDF
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'resume.pdf';
+                document.body.appendChild(a);
+                a.click();
+                window.URL.revokeObjectURL(url);
+                document.body.removeChild(a);
+
+                status.className = 'status success';
+                status.textContent = 'Resume downloaded successfully!';
+                setTimeout(() => {
+                    status.style.display = 'none';
+                }, 3000);
+            } catch (error) {
+                status.className = 'status error';
+                status.textContent = 'Error generating resume. Please try again.';
+                console.error(error);
+            } finally {
+                downloadBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

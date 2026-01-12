@@ -1,0 +1,31 @@
+% General resume (includes all sections)
+\documentclass{../style/resume}
+
+\name{\color{navyblue} Henry Lay}
+
+\begin{document}
+
+\input{../src/personal-info}
+
+\begin{rSection}{Technical skills}
+\begin{tabularx}{\linewidth}{@{} >{\bfseries}l @{\hspace{6ex}} X @{} }
+    \input{../src/skills/languages-and-technologies}
+    \input{../src/skills/tools-and-platforms}
+\end{tabularx}
+\end{rSection}
+
+\begin{rSection}{Projects}
+\input{../src/projects/managedle}
+\input{../src/projects/risc-v-processor}
+\end{rSection}
+
+\begin{rSection}{Experience}
+\input{../src/experience/data-engineer}
+\input{../src/experience/manufacturing-assistant}
+\end{rSection}
+
+\begin{rSection}{Education}
+\input{../src/education/waterloo}
+\end{rSection}
+
+\end{document}
